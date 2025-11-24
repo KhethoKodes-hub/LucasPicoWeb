@@ -1,0 +1,985 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Services | Lucas Pico Enterprise</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #1a4d7a;
+            --secondary: #e67e22;
+            --accent: #2c3e50;
+            --light: #ecf0f1;
+            --dark: #2c3e50;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--dark);
+            overflow-x: hidden;
+        }
+
+        /* Navigation - Fixed at top */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: linear-gradient(135deg, rgba(26, 77, 122, 0.98), rgba(44, 62, 80, 0.98));
+            padding: 1rem 0;
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.2);
+            transition: all 0.3s ease;
+        }
+
+        /* Navbar scroll effect */
+        nav.scrolled {
+            padding: 0.7rem 0;
+            background: linear-gradient(135deg, rgba(26, 77, 122, 0.95), rgba(44, 62, 80, 0.95));
+            box-shadow: 0 5px 25px rgba(0,0,0,0.3);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: white;
+            letter-spacing: 1px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .logo span {
+            color: var(--secondary);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+            padding: 0.5rem 0;
+        }
+
+        .nav-links a:after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--secondary);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover:after,
+        .nav-links a.active:after {
+            width: 100%;
+        }
+
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+        }
+
+        .menu-toggle span {
+            width: 25px;
+            height: 3px;
+            background: white;
+            margin: 3px 0;
+            transition: 0.3s;
+        }
+
+        /* Hero Section */
+        .page-hero {
+            height: 60vh;
+            min-height: 500px;
+            background: linear-gradient(135deg, rgba(26, 77, 122, 0.88), rgba(230, 126, 34, 0.78)),
+                        url('https://images.unsplash.com/photo-1581094794329-c8112a89af12?w=1600') center/cover;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            margin-top: 80px; /* Adjusted for fixed navbar */
+        }
+
+        .page-hero h1 {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            animation: fadeInUp 1s ease;
+        }
+
+        .page-hero p {
+            font-size: 1.4rem;
+            max-width: 800px;
+            margin: 0 auto;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+            animation: fadeInUp 1s ease 0.2s backwards;
+        }
+
+        /* Services Overview */
+        .services-overview {
+            padding: 6rem 2rem;
+            background: white;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--primary);
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--secondary), var(--primary));
+        }
+
+        .overview-text {
+            max-width: 900px;
+            margin: 3rem auto 0;
+            font-size: 1.15rem;
+            line-height: 1.8;
+            color: #555;
+            text-align: center;
+        }
+
+        /* Main Services */
+        .main-services {
+            padding: 6rem 2rem;
+            background: linear-gradient(135deg, rgba(26, 77, 122, 0.05), rgba(230, 126, 34, 0.05));
+        }
+
+        .service-category {
+            margin-bottom: 4rem;
+        }
+
+        .category-header {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+            margin-bottom: 3rem;
+        }
+
+        .category-header.reverse {
+            direction: rtl;
+        }
+
+        .category-header.reverse > * {
+            direction: ltr;
+        }
+
+        .category-content {
+            background: white;
+            padding: 3rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            border-left: 6px solid var(--secondary);
+        }
+
+        .category-icon {
+            font-size: 4rem;
+            color: var(--secondary);
+            margin-bottom: 1rem;
+        }
+
+        .category-content h3 {
+            font-size: 2.2rem;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+        }
+
+        .category-content p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #555;
+            margin-bottom: 2rem;
+        }
+
+        .category-image {
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+            height: 400px;
+        }
+
+        .category-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .category-image:hover img {
+            transform: scale(1.1);
+        }
+
+        /* Service Details Grid */
+        .service-details {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .service-item {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            transition: all 0.3s ease;
+            border-top: 4px solid var(--secondary);
+        }
+
+        .service-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+        }
+
+        .service-item h4 {
+            color: var(--primary);
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .service-item ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .service-item li {
+            padding: 0.6rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+            color: #555;
+            line-height: 1.6;
+        }
+
+        .service-item li:before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--secondary);
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        /* Project Management Section */
+        .project-management {
+            padding: 6rem 2rem;
+            background: linear-gradient(135deg, rgba(26, 77, 122, 0.92), rgba(44, 62, 80, 0.92)),
+                        url('https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=1600') center/cover fixed;
+            color: white;
+        }
+
+        .pm-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .pm-intro {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto 4rem;
+        }
+
+        .pm-intro h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--secondary);
+        }
+
+        .pm-intro p {
+            font-size: 1.2rem;
+            line-height: 1.8;
+        }
+
+        .pm-philosophy {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .pm-card {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 2.5rem;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .pm-card:hover {
+            background: rgba(255, 255, 255, 0.15);
+            transform: translateY(-5px);
+        }
+
+        .pm-card h4 {
+            font-size: 1.4rem;
+            color: var(--secondary);
+            margin-bottom: 1rem;
+        }
+
+        .pm-card p {
+            line-height: 1.7;
+        }
+
+        /* Capabilities Section */
+        .capabilities {
+            padding: 6rem 2rem;
+            background: var(--light);
+        }
+
+        .capabilities-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 3rem;
+            margin-top: 3rem;
+        }
+
+        .capability-card {
+            background: white;
+            padding: 3rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .capability-card:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 6px;
+            background: linear-gradient(90deg, var(--secondary), var(--primary));
+        }
+
+        .capability-icon {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .capability-card h3 {
+            font-size: 2rem;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+        }
+
+        .capability-card p {
+            font-size: 1.05rem;
+            line-height: 1.8;
+            color: #555;
+            margin-bottom: 1.5rem;
+        }
+
+        .capability-features {
+            list-style: none;
+            padding: 0;
+        }
+
+        .capability-features li {
+            padding: 0.7rem 0;
+            padding-left: 2rem;
+            position: relative;
+            color: #555;
+        }
+
+        .capability-features li:before {
+            content: '→';
+            position: absolute;
+            left: 0;
+            color: var(--secondary);
+            font-weight: bold;
+            font-size: 1.3rem;
+        }
+
+        /* Standards & Compliance */
+        .standards {
+            padding: 6rem 2rem;
+            background: white;
+        }
+
+        .standards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .standard-badge {
+            background: linear-gradient(135deg, rgba(26, 77, 122, 0.1), rgba(230, 126, 34, 0.1));
+            padding: 2.5rem;
+            border-radius: 15px;
+            text-align: center;
+            border: 2px solid var(--secondary);
+            transition: all 0.3s ease;
+        }
+
+        .standard-badge:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+
+        .standard-badge .icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .standard-badge h4 {
+            color: var(--primary);
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .standard-badge p {
+            color: #555;
+            font-size: 0.95rem;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            padding: 6rem 2rem;
+            background: linear-gradient(135deg, rgba(230, 126, 34, 0.9), rgba(26, 77, 122, 0.9)),
+                        url('https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?w=1600') center/cover fixed;
+            color: white;
+            text-align: center;
+        }
+
+        .cta-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .cta-content h2 {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .cta-content p {
+            font-size: 1.3rem;
+            margin-bottom: 3rem;
+            line-height: 1.8;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 1.2rem 3rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: white;
+            color: var(--primary);
+            box-shadow: 0 4px 15px rgba(255, 255, 255, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(255, 255, 255, 0.5);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        /* Footer */
+        footer {
+            background: linear-gradient(135deg, var(--accent), var(--primary));
+            color: white;
+            padding: 3rem 2rem;
+            text-align: center;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 968px) {
+            .menu-toggle {
+                display: flex;
+            }
+
+            .nav-links {
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: linear-gradient(135deg, var(--primary), var(--accent));
+                flex-direction: column;
+                padding: 2rem;
+                gap: 1rem;
+                transform: translateX(-100%);
+                transition: transform 0.3s ease;
+            }
+
+            .nav-links.active {
+                transform: translateX(0);
+            }
+
+            .page-hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .category-header {
+                grid-template-columns: 1fr;
+            }
+
+            .category-header.reverse {
+                direction: ltr;
+            }
+
+            .category-image {
+                height: 300px;
+            }
+
+            .cta-content h2 {
+                font-size: 2rem;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .btn {
+                width: 100%;
+                max-width: 300px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .page-hero h1 {
+                font-size: 2rem;
+            }
+
+            .page-hero p {
+                font-size: 1.1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav id="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">LUCAS <span>PICO</span></a>
+            <div class="menu-toggle" id="menuToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="services.html" class="active">Services</a></li>
+                <li><a href="projects.html">Projects</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Page Hero -->
+    <section class="page-hero">
+        <div>
+            <h1>Our Services</h1>
+            <p>Comprehensive construction and electrical solutions tailored to your needs</p>
+        </div>
+    </section>
+
+    <!-- Services Overview -->
+    <section class="services-overview">
+        <div class="container">
+            <h2 class="section-title">What We Do</h2>
+            <p class="overview-text">
+                Lucas Pico Enterprise specializes in general building, civil construction, and low to medium voltage electrical works. We provide comprehensive solutions from small private developments to large government projects. Our primary function is to provide construction services to developers, funding agents, and development organizations with a commitment to innovation and excellence.
+            </p>
+        </div>
+    </section>
+
+    <!-- Main Services -->
+    <section class="main-services">
+        <div class="container">
+            <!-- Construction Services -->
+            <div class="service-category">
+                <div class="category-header">
+                    <div class="category-content">
+                        <div class="category-icon">🏗️</div>
+                        <h3>Construction Services</h3>
+                        <p>Lucas Pico Enterprise specialises in general building, maintenance and civil construction material supply. We supply and deliver products that are personalised according to the clients' needs.</p>
+                    </div>
+                    <div class="category-image">
+                        <img src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?w=800" alt="Construction Services">
+                    </div>
+                </div>
+                
+                <div class="service-details">
+                    <div class="service-item">
+                        <h4>🧱 Structural Work</h4>
+                        <ul>
+                            <li>General Building</li>
+                            <li>Civil Construction</li>
+                            <li>Brickwork</li>
+                            <li>Foundation Work</li>
+                        </ul>
+                    </div>
+                    <div class="service-item">
+                        <h4>🎨 Finishing Services</h4>
+                        <ul>
+                            <li>Painting</li>
+                            <li>Ceiling Installation</li>
+                            <li>Tiling</li>
+                            <li>Waterproofing</li>
+                        </ul>
+                    </div>
+                    <div class="service-item">
+                        <h4>🏠 Building Services</h4>
+                        <ul>
+                            <li>Roofing</li>
+                            <li>Plumbing</li>
+                            <li>Paving</li>
+                            <li>General Maintenance</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Electrical Works -->
+            <div class="service-category">
+                <div class="category-header reverse">
+                    <div class="category-content">
+                        <div class="category-icon">⚡</div>
+                        <h3>Electrical Works</h3>
+                        <p>Our electrical works division provides comprehensive LV and MV electrical solutions with master electricians and engineers. All work is carried out by accredited and experienced staff using SABS compliant materials.</p>
+                    </div>
+                    <div class="category-image">
+                        <img src="https://images.unsplash.com/photo-1621905251918-48416bd8575a?w=800" alt="Electrical Works">
+                    </div>
+                </div>
+                
+                <div class="service-details">
+                    <div class="service-item">
+                        <h4>🏭 Industrial & Commercial</h4>
+                        <ul>
+                            <li>Industrial Installations</li>
+                            <li>Commercial Installations</li>
+                            <li>Electrical Drawing & Design</li>
+                            <li>On-site Project Management</li>
+                        </ul>
+                    </div>
+                    <div class="service-item">
+                        <h4>🏘️ Residential Solutions</h4>
+                        <ul>
+                            <li>Residential Installations</li>
+                            <li>House Plugs & Switches</li>
+                            <li>Circuit Repairs</li>
+                            <li>Electrical Maintenance</li>
+                        </ul>
+                    </div>
+                    <div class="service-item">
+                        <h4>🔧 Specialized Services</h4>
+                        <ul>
+                            <li>Generator Supply & Installation</li>
+                            <li>LV Cable Joint & Routing</li>
+                            <li>Power Failure Solutions</li>
+                            <li>Leaky Feeder Communications</li>
+                        </ul>
+                    </div>
+                    <div class="service-item">
+                        <h4>✓ Quality Assurance</h4>
+                        <ul>
+                            <li>SABS Compliant Materials</li>
+                            <li>Warranty on All Materials</li>
+                            <li>Accredited Staff</li>
+                            <li>Master Electricians</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Project Management -->
+    <section class="project-management">
+        <div class="pm-content">
+            <div class="pm-intro">
+                <h2>Project Management Excellence</h2>
+                <p>Lucas Pico Enterprise takes on the role of main contractor for small to medium size projects and performs project management services to coordinate specialist trades. We also undertake sub-contract works and provide labour-only breakdowns should clients wish to purchase building materials.</p>
+            </div>
+
+            <h3 style="text-align: center; font-size: 2rem; color: var(--secondary); margin-bottom: 2rem;">Our Project Management Philosophy</h3>
+            
+            <div class="pm-philosophy">
+                <div class="pm-card">
+                    <h4>1. Clear Objectives</h4>
+                    <p>Clearly establish project objectives and scope from the outset to ensure alignment.</p>
+                </div>
+                <div class="pm-card">
+                    <h4>2. Expert Teams</h4>
+                    <p>Create a project team suitable for the project needs, which may include specialist sub-contractors.</p>
+                </div>
+                <div class="pm-card">
+                    <h4>3. Risk & Quality</h4>
+                    <p>Establish comprehensive risk and quality management plans to mitigate potential issues.</p>
+                </div>
+                <div class="pm-card">
+                    <h4>4. Clear Communication</h4>
+                    <p>Communicate clearly with all project stakeholders throughout the project lifecycle.</p>
+                </div>
+                <div class="pm-card">
+                    <h4>5. Progress Tracking</h4>
+                    <p>Track project progress continuously and mitigate all deviations promptly.</p>
+                </div>
+                <div class="pm-card">
+                    <h4>6. Quality Supervision</h4>
+                    <p>Closely supervise quality of work done using our extensive construction experience.</p>
+                </div>
+                <div class="pm-card">
+                    <h4>7. Timely Completion</h4>
+                    <p>Complete and commission the project on time, meeting all agreed-upon deadlines.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Capabilities -->
+    <section class="capabilities">
+        <div class="container">
+            <h2 class="section-title">Our Capabilities</h2>
+            
+            <div class="capabilities-grid">
+                <div class="capability-card">
+                    <div class="capability-icon">📋</div>
+                    <h3>Project Types</h3>
+                    <p>We handle a diverse range of projects with flexibility and expertise:</p>
+                    <ul class="capability-features">
+                        <li>Main Contractor Services</li>
+                        <li>Sub-Contract Works</li>
+                        <li>Labour-Only Arrangements</li>
+                        <li>Small Private Developments</li>
+                        <li>Large Government Projects</li>
+                    </ul>
+                </div>
+
+                <div class="capability-card">
+                    <div class="capability-icon">👥</div>
+                    <h3>Expert Personnel</h3>
+                    <p>Our management and staff bring complementary expertise:</p>
+                    <ul class="capability-features">
+                        <li>Master Electricians</li>
+                        <li>Engineers</li>
+                        <li>Project Management</li>
+                        <li>Production Management</li>
+                        <li>Site Supervision</li>
+                        <li>Accredited & Experienced Staff</li>
+                    </ul>
+                </div>
+
+                <div class="capability-card">
+                    <div class="capability-icon">🎯</div>
+                    <h3>Service Approach</h3>
+                    <p>Our commitment to excellence ensures successful outcomes:</p>
+                    <ul class="capability-features">
+                        <li>Partnership with Clients</li>
+                        <li>Flexible Project Management</li>
+                        <li>Innovation & Excellence</li>
+                        <li>Customized Solutions</li>
+                        <li>Quality Workmanship</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Standards & Compliance -->
+    <section class="standards">
+        <div class="container">
+            <h2 class="section-title">Standards & Compliance</h2>
+            
+            <div class="standards-grid">
+                <div class="standard-badge">
+                    <div class="icon">✓</div>
+                    <h4>SABS Specifications</h4>
+                    <p>All materials manufactured to SABS specifications</p>
+                </div>
+                <div class="standard-badge">
+                    <div class="icon">🛡️</div>
+                    <h4>OHS Act Compliance</h4>
+                    <p>Full adherence to OHS Act and Construction Regulations</p>
+                </div>
+                <div class="standard-badge">
+                    <div class="icon">📜</div>
+                    <h4>Accredited Staff</h4>
+                    <p>All work carried out by accredited and experienced personnel</p>
+                </div>
+                <div class="standard-badge">
+                    <div class="icon">⚡</div>
+                    <h4>Approved Suppliers</h4>
+                    <p>Warranty on all material from approved suppliers</p>
+                </div>
+                <div class="standard-badge">
+                    <div class="icon">🎓</div>
+                    <h4>Continuous Training</h4>
+                    <p>Regular training and refresher courses for all staff</p>
+                </div>
+                <div class="standard-badge">
+                    <div class="icon">🌍</div>
+                    <h4>Environmental Standards</h4>
+                    <p>Environmentally responsible construction practices</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="cta-content">
+            <h2>Ready to Start Your Project?</h2>
+            <p>Let's discuss how Lucas Pico Enterprise can bring your vision to life with our comprehensive construction and electrical services.</p>
+            <div class="cta-buttons">
+                <a href="contact.html" class="btn btn-primary">Request a Quote</a>
+                <a href="projects.html" class="btn btn-secondary">View Our Work</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div>
+            <p>&copy; 2025 Lucas Pico Enterprise. All rights reserved.</p>
+            <p>Building Excellence, Powering Progress | Northern Cape, South Africa</p>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        const menuToggle = document.getElementById('menuToggle');
+        const navLinks = document.getElementById('navLinks');
+
+        menuToggle.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+
+        // Close mobile menu when clicking a link
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+            });
+        });
+
+        // Navbar scroll effect
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Intersection Observer for animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animation = 'fadeInUp 0.8s ease forwards';
+                    entry.target.style.opacity = '1';
+                }
+            });
+        }, observerOptions);
+
+        // Observe all animated elements
+        document.querySelectorAll('.service-item, .pm-card, .capability-card, .standard-badge, .category-content, .category-image').forEach(el => {
+            el.style.opacity = '0';
+            observer.observe(el);
+        });
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>

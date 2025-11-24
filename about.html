@@ -1,0 +1,902 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us | Lucas Pico Enterprise</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #1a4d7a;
+            --secondary: #e67e22;
+            --accent: #2c3e50;
+            --light: #ecf0f1;
+            --dark: #2c3e50;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--dark);
+            overflow-x: hidden;
+        }
+
+        /* Navigation - Fixed at top */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: linear-gradient(135deg, rgba(26, 77, 122, 0.98), rgba(44, 62, 80, 0.98));
+            padding: 1rem 0;
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.2);
+            transition: all 0.3s ease;
+        }
+
+        /* Navbar scroll effect */
+        nav.scrolled {
+            padding: 0.7rem 0;
+            background: linear-gradient(135deg, rgba(26, 77, 122, 0.95), rgba(44, 62, 80, 0.95));
+            box-shadow: 0 5px 25px rgba(0,0,0,0.3);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: white;
+            letter-spacing: 1px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .logo span {
+            color: var(--secondary);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+            padding: 0.5rem 0;
+        }
+
+        .nav-links a:after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--secondary);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover:after,
+        .nav-links a.active:after {
+            width: 100%;
+        }
+
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+        }
+
+        .menu-toggle span {
+            width: 25px;
+            height: 3px;
+            background: white;
+            margin: 3px 0;
+            transition: 0.3s;
+        }
+
+        /* Hero Section */
+        .page-hero {
+            height: 50vh;
+            min-height: 400px;
+            background: linear-gradient(135deg, rgba(26, 77, 122, 0.88), rgba(230, 126, 34, 0.78)),
+                        url('https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=1600') center/cover;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            margin-top: 80px; /* Adjusted for fixed navbar */
+        }
+
+        .page-hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            animation: fadeInUp 1s ease;
+        }
+
+        .page-hero p {
+            font-size: 1.3rem;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+            animation: fadeInUp 1s ease 0.2s backwards;
+        }
+
+        /* Company Story Section */
+        .company-story {
+            padding: 6rem 2rem;
+            background: white;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--primary);
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--secondary), var(--primary));
+        }
+
+        .story-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            margin-top: 3rem;
+            align-items: center;
+        }
+
+        .story-text p {
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #555;
+        }
+
+        .story-text p:first-of-type {
+            font-size: 1.2rem;
+            color: var(--primary);
+            font-weight: 500;
+        }
+
+        .story-image {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+        }
+
+        .story-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .story-image:before {
+            content: '';
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            right: -20px;
+            bottom: -20px;
+            border: 3px solid var(--secondary);
+            border-radius: 20px;
+            z-index: -1;
+        }
+
+        /* Vision & Mission */
+        .vision-mission {
+            padding: 6rem 2rem;
+            background: linear-gradient(135deg, rgba(26, 77, 122, 0.05), rgba(230, 126, 34, 0.05));
+        }
+
+        .vm-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            margin-top: 3rem;
+        }
+
+        .vm-card {
+            background: white;
+            padding: 3rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .vm-card:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 6px;
+            background: linear-gradient(90deg, var(--secondary), var(--primary));
+        }
+
+        .vm-card h3 {
+            font-size: 2rem;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .vm-icon {
+            font-size: 2.5rem;
+        }
+
+        .vm-card p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #555;
+        }
+
+        /* Core Values */
+        .core-values {
+            padding: 6rem 2rem;
+            background: white;
+        }
+
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .value-card {
+            background: linear-gradient(135deg, white, var(--light));
+            padding: 2.5rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            border-left: 5px solid var(--secondary);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .value-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+        }
+
+        .value-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .value-card h4 {
+            font-size: 1.4rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .value-card p {
+            color: #555;
+            line-height: 1.6;
+        }
+
+        /* Leadership Section */
+        .leadership {
+            padding: 6rem 2rem;
+            background: linear-gradient(135deg, rgba(26, 77, 122, 0.92), rgba(44, 62, 80, 0.92)),
+                        url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=1600') center/cover fixed;
+            color: white;
+        }
+
+        .leadership-content {
+            max-width: 900px;
+            margin: 3rem auto;
+            text-align: center;
+        }
+
+        .leader-profile {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 3rem;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .leader-image {
+            width: 180px;
+            height: 180px;
+            background: linear-gradient(135deg, var(--secondary), #d35400);
+            border-radius: 50%;
+            margin: 0 auto 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            border: 5px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .leader-profile h3 {
+            font-size: 2rem;
+            color: var(--secondary);
+            margin-bottom: 0.5rem;
+        }
+
+        .leader-profile h4 {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        .leader-profile p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+        }
+
+        /* BEE Section */
+        .bee-section {
+            padding: 6rem 2rem;
+            background: var(--light);
+            text-align: center;
+        }
+
+        .bee-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--secondary), #d35400);
+            color: white;
+            padding: 3rem 4rem;
+            border-radius: 25px;
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin: 2rem 0;
+            box-shadow: 0 15px 40px rgba(230, 126, 34, 0.4);
+            animation: pulse 3s infinite;
+        }
+
+        .bee-content {
+            max-width: 800px;
+            margin: 3rem auto;
+        }
+
+        .bee-content p {
+            font-size: 1.15rem;
+            line-height: 1.8;
+            color: #555;
+            margin-bottom: 1.5rem;
+        }
+
+        .bee-features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .bee-feature {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+        }
+
+        .bee-feature-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .bee-feature h4 {
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        /* Organizational Structure */
+        .org-structure {
+            padding: 6rem 2rem;
+            background: white;
+        }
+
+        .org-chart {
+            max-width: 900px;
+            margin: 3rem auto;
+            text-align: center;
+        }
+
+        .org-box {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: white;
+            padding: 2rem;
+            border-radius: 15px;
+            margin-bottom: 3rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+
+        .org-box h4 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+            color: var(--secondary);
+        }
+
+        .org-departments {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .dept-box {
+            background: linear-gradient(135deg, rgba(26, 77, 122, 0.1), rgba(230, 126, 34, 0.1));
+            padding: 2rem;
+            border-radius: 15px;
+            border: 2px solid var(--secondary);
+        }
+
+        .dept-box h5 {
+            color: var(--primary);
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Employee Philosophy */
+        .employee-philosophy {
+            padding: 6rem 2rem;
+            background: linear-gradient(135deg, rgba(230, 126, 34, 0.1), rgba(26, 77, 122, 0.1));
+        }
+
+        .philosophy-content {
+            max-width: 1000px;
+            margin: 3rem auto;
+        }
+
+        .philosophy-quote {
+            background: white;
+            padding: 3rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            border-left: 6px solid var(--secondary);
+            font-size: 1.3rem;
+            font-style: italic;
+            color: var(--primary);
+            margin-bottom: 3rem;
+            line-height: 1.8;
+        }
+
+        .philosophy-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .philosophy-item {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+        }
+
+        .philosophy-item h4 {
+            color: var(--secondary);
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+
+        .philosophy-item p {
+            color: #555;
+            line-height: 1.6;
+        }
+
+        /* Footer */
+        footer {
+            background: linear-gradient(135deg, var(--accent), var(--primary));
+            color: white;
+            padding: 3rem 2rem;
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            background: linear-gradient(135deg, var(--secondary), #d35400);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            margin-top: 1rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(230, 126, 34, 0.4);
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(230, 126, 34, 0.6);
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        /* Responsive */
+        @media (max-width: 968px) {
+            .menu-toggle {
+                display: flex;
+            }
+
+            .nav-links {
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: linear-gradient(135deg, var(--primary), var(--accent));
+                flex-direction: column;
+                padding: 2rem;
+                gap: 1rem;
+                transform: translateX(-100%);
+                transition: transform 0.3s ease;
+            }
+
+            .nav-links.active {
+                transform: translateX(0);
+            }
+
+            .page-hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .story-content,
+            .vm-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .story-image:before {
+                display: none;
+            }
+
+            .org-departments {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .page-hero h1 {
+                font-size: 2rem;
+            }
+
+            .page-hero p {
+                font-size: 1rem;
+            }
+
+            .bee-badge {
+                font-size: 1.8rem;
+                padding: 2rem 3rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav id="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">LUCAS <span>PICO</span></a>
+            <div class="menu-toggle" id="menuToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html" class="active">About</a></li>
+                <li><a href="services.html">Services</a></li>
+                <li><a href="projects.html">Projects</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Page Hero -->
+    <section class="page-hero">
+        <div>
+            <h1>About Lucas Pico Enterprise</h1>
+            <p>Building a Strong Nation Through Excellence and Empowerment</p>
+        </div>
+    </section>
+
+    <!-- Company Story -->
+    <section class="company-story">
+        <div class="container">
+            <h2 class="section-title">Our Story</h2>
+            <div class="story-content">
+                <div class="story-text">
+                    <p>Lucas Pico Enterprise is a 100% black owned enterprise established in Kuruman, Northern Cape.</p>
+                    <p>We are dedicated to building a strong and well-serviced nation through development programmes and essential service provision to the masses. Our commitment extends beyond construction—we're focused on offering goods and services, imparting skills to the unskilled, and creating employment opportunities for the less fortunate, especially women.</p>
+                    <p>At Lucas Pico, we never rest upon our laurels and are passionate and driven to continue delivering high levels of customer satisfaction. We undertake a variety of projects for a wide range of clientele—from small private developments to large Government projects.</p>
+                    <p>Our unique and flexible project management systems ensure that a positive outcome is achieved regardless of size or nature of the project. We pride ourselves on being skilled and experienced in all aspects of civil construction, and this, combined with our extensive knowledge of the industry, has established us as major players in this sector.</p>
+                </div>
+                <div class="story-image">
+                    <img src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?w=800" alt="Construction Site">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Vision & Mission -->
+    <section class="vision-mission">
+        <div class="container">
+            <h2 class="section-title">Vision & Strategy</h2>
+            <div class="vm-grid">
+                <div class="vm-card">
+                    <h3><span class="vm-icon">🎯</span> Our Vision</h3>
+                    <p>To become a leading and preferred provider in general and civil construction infrastructure and low voltage electrical works services in South Africa.</p>
+                </div>
+                <div class="vm-card">
+                    <h3><span class="vm-icon">🚀</span> Our Strategy</h3>
+                    <p>This will be achieved by leveraging off the phenomenal successes already realized, to develop an agile organization with a robust delivery capability.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Core Values -->
+    <section class="core-values">
+        <div class="container">
+            <h2 class="section-title">Our Core Values</h2>
+            <div class="values-grid">
+                <div class="value-card">
+                    <div class="value-icon">🤝</div>
+                    <h4>Honesty and Integrity</h4>
+                    <p>These principles are sacrosanct in all our dealings. We believe in transparent communication and ethical business practices at every level.</p>
+                </div>
+                <div class="value-card">
+                    <div class="value-icon">🛡️</div>
+                    <h4>Safety is Paramount</h4>
+                    <p>The safety and wellbeing of our employees, clients, and communities is our top priority in every project we undertake.</p>
+                </div>
+                <div class="value-card">
+                    <div class="value-icon">🤲</div>
+                    <h4>Collaboration & Inclusivity</h4>
+                    <p>These are the cornerstone of our operations. We work as partners with our clients and foster an inclusive work environment.</p>
+                </div>
+                <div class="value-card">
+                    <div class="value-icon">📈</div>
+                    <h4>Investment in People</h4>
+                    <p>We invest in our employees and partnerships, believing that our people are our most important asset and the key to our success.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Leadership -->
+    <section class="leadership">
+        <div class="container">
+            <h2 class="section-title" style="color: white;">Leadership</h2>
+            <div class="leadership-content">
+                <div class="leader-profile">
+                    <div class="leader-image">👤</div>
+                    <h3>Lucas Pholosho Pico</h3>
+                    <h4>CEO & Founder</h4>
+                    <p>Lucas Pico Enterprise Pty Ltd is the brainchild of Lucas Pholosho Pico, who is 100% operationally committed to and involved in day-to-day administrative activities. Her contribution will be immense to the growing of the company.</p>
+                    <p>As a black female director, Lucas brings complementary expertise and experience to the organization. The company consists of a good foundation full of expertise and skills that benefit in erecting a strong and stable business structure through each individual's commitment.</p>
+                    <p>Her responsibilities encompass all management functions, including planning, leading, organizing, controlling, and coordinating—ensuring Lucas Pico Enterprise continues to thrive and deliver excellence.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- BEE Section -->
+    <section class="bee-section">
+        <div class="container">
+            <h2 class="section-title">Black Economic Empowerment</h2>
+            <div class="bee-badge">100% BLACK OWNED</div>
+            <div class="bee-content">
+                <p>Lucas Pico Enterprise inherently has 100% black managed and owned status (BEE), comprising of a black female director, Lucas Pholosho Pico, which brings complementary expertise and experience to the organization.</p>
+                <p>We have comprehensive BBBEE policies and various initiatives to constantly improve our BBBEE spend and development, ensuring we contribute meaningfully to economic transformation in South Africa.</p>
+            </div>
+            <div class="bee-features">
+                <div class="bee-feature">
+                    <div class="bee-feature-icon">✓</div>
+                    <h4>100% Black Owned</h4>
+                    <p>Fully compliant</p>
+                </div>
+                <div class="bee-feature">
+                    <div class="bee-feature-icon">✓</div>
+                    <h4>Black Management</h4>
+                    <p>100% managed</p>
+                </div>
+                <div class="bee-feature">
+                    <div class="bee-feature-icon">✓</div>
+                    <h4>Women Empowerment</h4>
+                    <p>Female leadership</p>
+                </div>
+                <div class="bee-feature">
+                    <div class="bee-feature-icon">✓</div>
+                    <h4>Active Policies</h4>
+                    <p>Continuous improvement</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Organizational Structure -->
+    <section class="org-structure">
+        <div class="container">
+            <h2 class="section-title">Organizational Structure</h2>
+            <div class="org-chart">
+                <div class="org-box">
+                    <h4>Lucas Pholosho Pico</h4>
+                    <p>Chief Executive Officer</p>
+                </div>
+                <div class="org-departments">
+                    <div class="dept-box">
+                        <h5>HR & Logistics</h5>
+                        <p>Human resources management and logistics coordination</p>
+                    </div>
+                    <div class="dept-box">
+                        <h5>Finance, Admin & QA</h5>
+                        <p>Financial management and quality assurance</p>
+                    </div>
+                    <div class="dept-box">
+                        <h5>Operations & Production</h5>
+                        <p>Project execution and production management</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Employee Philosophy -->
+    <section class="employee-philosophy">
+        <div class="container">
+            <h2 class="section-title">Our Employee Philosophy</h2>
+            <div class="philosophy-content">
+                <div class="philosophy-quote">
+                    "Your staff are your most important asset. We realize that the personal and professional development of our team is imperative in ensuring the successful delivery of projects, and thus the success of our business."
+                </div>
+                <div class="philosophy-grid">
+                    <div class="philosophy-item">
+                        <h4>Employee Retention</h4>
+                        <p>The company believes in the policy of "employee retention not employee detention." We identify the special needs of employees and take responsibility for workers' welfare.</p>
+                    </div>
+                    <div class="philosophy-item">
+                        <h4>Fair Remuneration</h4>
+                        <p>We follow guidelines of reasonable remuneration of employees and take responsibility to equip employees with knowledge through in-house training and awareness programmes.</p>
+                    </div>
+                    <div class="philosophy-item">
+                        <h4>Best & Brightest</h4>
+                        <p>In pursuit of maintaining a competent, highly motivated, and result-driven organization, we recruit, develop, and motivate only the best and brightest as our members.</p>
+                    </div>
+                    <div class="philosophy-item">
+                        <h4>Continuous Training</h4>
+                        <p>Our employees are trained and inducted, and on a regular basis, refresher courses are conducted in terms of safety and occupational health.</p>
+                    </div>
+                    <div class="philosophy-item">
+                        <h4>Professional Development</h4>
+                        <p>We invest in our staff through comprehensive training programmes, mentoring, and coaching to ensure successful project delivery.</p>
+                    </div>
+                    <div class="philosophy-item">
+                        <h4>Competence & Integrity</h4>
+                        <p>Our people demonstrate professional competence, courage, and integrity in performing tasks, every day and in every way.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer CTA -->
+    <footer>
+        <div class="footer-content">
+            <h3 style="margin-bottom: 1rem; font-size: 2rem;">Ready to Work With Us?</h3>
+            <p style="margin-bottom: 2rem; font-size: 1.1rem;">Let's build something great together.</p>
+            <a href="contact.html" class="btn">Get In Touch</a>
+            <p style="margin-top: 3rem;">&copy; 2025 Lucas Pico Enterprise. All rights reserved.</p>
+            <p>Building Excellence, Powering Progress | Northern Cape, South Africa</p>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        const menuToggle = document.getElementById('menuToggle');
+        const navLinks = document.getElementById('navLinks');
+
+        menuToggle.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+
+        // Close mobile menu when clicking a link
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+            });
+        });
+
+        // Navbar scroll effect
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Intersection Observer for animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animation = 'fadeInUp 0.8s ease forwards';
+                    entry.target.style.opacity = '1';
+                }
+            });
+        }, observerOptions);
+
+        // Observe all cards and content sections
+        document.querySelectorAll('.value-card, .vm-card, .bee-feature, .dept-box, .philosophy-item, .story-text, .story-image').forEach(el => {
+            el.style.opacity = '0';
+            observer.observe(el);
+        });
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
